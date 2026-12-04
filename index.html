@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IInd MBBS Master Timetable – Batch 2025</title>
+<style>
+:root{--bg:#f4f6fa;--c:#fff;--t:#161a2b;--m:#5f6780;--b:#dfe3ee;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e111d;--c:#171b2e;--t:#e9ecf7;--m:#9aa2bd;--b:#2a3050;color-scheme:dark}}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 62px);scroll-snap-type:y proximity}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--c);z-index:12}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--c);border-bottom:1px solid var(--b);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:17px;margin:0}header p{margin:0;font-size:12px;color:var(--m)}
+button{font:inherit;font-size:13px;font-weight:600;color:var(--t);background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:6px 12px}
+main{max-width:none;margin:0;padding:6px 8px}
+details{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+summary{cursor:pointer;font-weight:600}
+.sc{overflow:visible}
+h2{font-size:13px;color:var(--m);margin:8px 2px 4px;font-weight:600}
+.ps{opacity:.55}
+.n{color:var(--m)}
+li{margin:0 0 6px}
+
+.wk{margin:0 0 10px;scroll-snap-align:start}
+.g{width:100%;min-width:0;height:calc(100vh - 118px);min-height:480px;border-collapse:separate;border-spacing:3px;table-layout:fixed;background:#f4f6fb;color:#1c2140;font-size:clamp(7px,1.1vw,14px);margin-top:0}
+.g th{background:#2f4a9a;color:#fff;padding:.5em 2px;font-size:1.05em;border:0}
+.g th small{display:block;font-weight:400;font-size:.85em;opacity:.9}
+.g th.tm{background:#e6eaf7;color:#1a2352;width:7.5%}
+.g th.today{background:#d4380d}
+.g tr:first-child th{height:3.6em}
+.g td{border:0;padding:.4em .3em;text-align:center;vertical-align:middle;background:#fff;overflow-wrap:anywhere}
+.g td b{display:block;font-weight:500}
+.g td b+small+b,.g td b+b{margin-top:6px}
+.g td small{display:block;font-size:.88em;color:#4a516b;margin-top:2px}
+.g td em{display:block;font-style:italic;color:#2f4a9a;font-size:.95em;margin-top:1px}
+.g td.p1{background:#a9e04a}.g td.p2{background:#fff06b}.g td.p3{background:#90caf9}
+.g td.o{background:#e8e6f2;color:#3a3f5c}.g td.o b{font-weight:600}
+.g td.off{background:#ececf3;color:#9aa2bd}
+.g td.w{outline:2px dashed #d97706;outline-offset:-3px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.filters button{padding:5px 10px}
+.filters button.on{background:#2f4a9a;color:#fff;border-color:#2f4a9a}
+.ls{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:6px 14px;margin:0 0 12px}
+.ls h2{margin:6px 0 8px}
+.ls h2 small{font-weight:400;color:var(--m);margin-left:8px}
+.ls ul{list-style:none;margin:0;padding:0}
+.ls li{display:flex;gap:10px;align-items:baseline;margin:0;padding:5px 0;border-top:1px solid var(--b)}
+.ls li:first-child{border-top:0}
+.ls li>b{flex:0 0 86px;font-size:12px;color:var(--m)}
+.ls li>em{flex:0 0 60px;font-style:normal;font-size:11px;font-weight:700;color:#2563eb}
+.ls li>em.p{color:#d97706}
+.ls li>span{flex:1;min-width:0;font-size:13px}
+.ls li small{display:block;font-size:11px;color:var(--m);margin-top:2px}
+.nt{color:var(--m);font-size:11px}
+.g td b[data-s]{cursor:pointer}
+.g td b[data-s]:hover{text-decoration:underline}
+.lvh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}
+.ls li.hit{background:#2563eb18;margin:0 -8px;padding:5px 8px;border-left:3px solid #2563eb;border-radius:3px}
+[hidden]{display:none!important}
+.lvh input{flex:1;min-width:140px;font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+.fac{background:none;border:0;padding:0;color:var(--m);font:inherit;font-size:11px;text-decoration:underline dotted;cursor:pointer}
+.fac:hover{color:var(--t)}
+.fac.on{color:var(--t);font-weight:700;text-decoration:none;background:#2563eb22;border-radius:99px;padding:0 5px}
+.none{color:var(--m);font-size:13px;padding:8px 2px;margin:0}
+mark{background:#fde047;color:#161a2b;border-radius:2px;padding:0 1px}
+@media print{
+ :root{--bg:#fff;--c:#fff;--t:#000;--m:#333;--b:#aaa}
+ header,body::before,.lvh,.filters,.fac{display:none!important}
+ html{scroll-snap-type:none;scroll-padding-top:0}
+ main{padding:0}
+ .ps{opacity:1!important}
+ .ls,.wk{break-inside:avoid;page-break-inside:avoid}
+ .g{height:auto!important;min-height:0!important;font-size:9pt;background:#fff!important;color:#000!important}
+ .g th{background:#eee!important;color:#000!important}
+ .g td{background:#fff!important;color:#000!important;border:1px solid #999!important}
+ .g td.p1,.g td.p2,.g td.p3,.g td.o,.g td.off{background:#fff!important;color:#000!important}
+ .g td.w{outline:1px dashed #000}
+ .g td b[data-s]{cursor:auto}
+ .wk h2{color:#000}
+}
+</style></head><body>
+<header><div><h1>IInd MBBS Master Timetable</h1><p>Batch 2025</p></div><button id="j">Today</button></header>
+<main>
+<p class="n" style="font-size:12px;margin:0 2px 4px">Practical batches: Batch A = roll 1–100, Batch B = roll 101–200.</p>
+<div id="app"></div>
+</main>
+<script>
+const $=q=>document.querySelector(q),pad=n=>String(n).padStart(2,"0");
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],D=["","Mon","Tue","Wed","Thu","Fri","Sat"];
+const P=s=>Object.fromEntries(s.trim().split("\n").map(l=>[l.slice(0,4),l.slice(5)]));
+const L={},Pr={};
+Pr.Pa=P(`1103 Peripheral blood smear and DLC
+1105 Peripheral blood smear and DLC
+1106 Peripheral blood smear and DLC`);
+const xs=(b,a)=>a.map((v,i)=>`${b}${i+1} ${v}`).join(" · ");
+const PT={"1103":{A:"1:30–2:30",B:"2:30–3:30",e:["preparation","staining","examination"]},"1105":{A:"2:30–3:30",B:"1:30–2:30",e:["staining","examination","preparation"]},"1106":{A:"1:30–2:30",B:"2:30–3:30",e:["examination","preparation","staining"]}};
+L.Ph=P(`1026 Introduction to Pharmacology
+1027 Pharmacokinetics I – absorption
+1028 Pharmacokinetics II – distribution
+1102 Pharmacokinetics III – metabolism
+1103 Pharmacokinetics IV – excretion
+1104 Pharmacodynamics I
+1116 Pharmacodynamics II
+1117 Adverse drug reactions
+1118 Cholinergic transmission and agonists
+1123 Anticholinesterases
+1125 Anticholinergics
+1130 Adrenergic drugs
+1201 Alpha blockers
+1202 Beta blockers
+1207 Skeletal muscle relaxants
+1208 Diuretics I
+1209 Diuretics II and antidiuretics
+1214 Drugs acting on renin–angiotensin–aldosterone system
+1215 Antianginal drugs I
+1216 Antianginal drugs II and drugs for PVD
+1221 Antihypertensives I
+1222 Antihypertensives II
+1223 Pharmacotherapy of congestive cardiac failure
+1228 Drugs for dyslipidemia (SDL)
+1229 Anti-arrhythmic drugs
+1230 Treatment of shock
+0104 Autacoids
+0105 Antihistaminics (SDL)
+0106 NSAIDs I
+0111 NSAIDs II
+0112 Pharmacotherapy of rheumatoid arthritis
+0113 Local anaesthetics (SDL)
+0118 Immunomodulators`);
+Pr.Ph=P(`1104 Tutorial: Routes of drug administration (1:30–2:30)
+1116 Tutorial: Mechanism of action of drugs / Factors modifying drug action
+1118 Tutorial: Drug antagonism
+1123 Introduction to practical pharmacology ¦ Tutorial: Adverse drug reactions
+1130 Pharmacokinetics I ¦ Tutorial: Therapeutic uses of adrenergic drugs
+1202 Tutorial: Therapeutic uses of atropine and its derivatives
+1207 Pharmacokinetics II ¦ Tutorial: Treatment of glaucoma
+1214 Oral dosage form I ¦ Tutorial: Management of hypertension
+1216 Tutorial: Management of myocardial infarction
+1221 Oral dosage form II ¦ Tutorial: Management of congestive cardiac failure
+1228 Topical dosage form (DOAP) ¦ Tutorial: Pharmacokinetic calculations
+1230 Tutorial: Therapeutic uses of NSAIDs
+0104 Parenteral dosage form (DOAP) ¦ Tutorial: Pharmacotherapy of gout
+0106 Communication skills (skill station) ¦ Tutorial: Drug treatment of migraine
+0111 FDDC and criticism I (skill station) ¦ Tutorial: AETCOM
+0118 Prescription writing (skill station)
+0120 Prescription writing II (skill station)`);
+L.Pa=P(`1027 Introduction to haematology – haematopoiesis, anticoagulants (PA 13.1, 13.2)
+1029 Anaemia introduction and iron deficiency anaemia (PA 13.3, 13.4) · AIT
+1030 Macrocytic anaemia (PA 15.1, 15.2)
+1103 Haemolytic anaemia I (PA 16.1–16.3)
+1105 Haemolytic anaemia II (PA 16.4)
+1106 Aplastic anaemia
+1117 Introduction to pathology (PA 1.2, 1.3)
+1119 Cell injury I (PA 2.1, 2.2)
+1120 Cell injury II – accumulations, pigments, calcification (PA 2.3–2.5)
+1126 Cell injury III – necrosis and apoptosis (PA 2.4, 2.7) · AIT
+1127 Cell injury IV – adaptation (PA 2.6)
+1201 Haemorrhagic disorders I (PA 21.1–21.3)
+1203 Haemorrhagic disorders II (PA 21.4, 21.5)
+1204 Blood banking I
+1208 Blood banking II (PA 22.1, 22.2, 22.4–22.6)
+1210 Acute inflammation (PA 4.1) · AIT
+1211 Chronic inflammation (PA 4.2) · SDL
+1215 Inflammation III – chemical mediators (PA 4.3)
+1217 Healing and repair (PA 5.1) · AIT
+1218 Amyloidosis (PA 3.1)`);
+L.Mi=P(`1026 Introduction and microscopy (MI 1.1)
+1029 Morphology and physiology (MI 1.2)
+1031 Epidemiology and types of infectious diseases
+1102 Lab methods for infectious diseases; sample collection and transport (MI 1.4–1.7)
+1105 Sterilization and disinfection (MI 1.13)
+1116 Immunity and components of the immune system (MI 2.1, 2.2) · MCQ test
+1119 Antigen (MI 2.2) · MCQ test
+1121 Antibody (MI 2.2)
+1123 Antigen–antibody reactions 1 (MI 2.5) · SAQ
+1126 Antigen–antibody reactions 2 (MI 2.5) · MCQ test
+1128 PUO
+1130 Transplant and tumour immunology (MI 2.8) · MCQ test
+1203 Complement (MI 2.2)
+1205 Immune response (MI 2.3, 2.4)
+1207 HIV · AIT · MCQ test
+1210 Tuberculosis, with Respiratory Medicine · AIT
+1212 Malaria · AIT · MCQ test
+1214 Lymphatic filariasis and leishmaniasis (MI 2.5, 2.6)
+1217 Autoimmune disease and immunodeficiency (MI 2.7)
+1219 Bacterial genetics (MI 1.3)
+1221 Acute rheumatic fever and infective endocarditis (MI 2.1, 2.2) · MCQ test
+1224 Cestodes (MI 3.1, 3.2)
+1226 Staphylococcus and streptococcus infections (MI 4.2, 4.3)
+1228 AETCOM 2.1, 2.8 conclusion · MCQ test
+1231 Hypersensitivity (MI 2.7)`);
+Pr.Mi=P(`1027 Introduction to microbiology lab, microscopy
+1029 Microscopy; introduction to Gram and ZN stains
+1030 Morphology and staining methods; Gram/ZN demo (SGT)
+1103 Bacterial identification methods; respect for patient samples (AETCOM)
+1105 Sample collection and transport (DOAP, SGT)
+1106 Hand hygiene, PPE, donning and doffing of gloves (DOAP)
+1110 Direct methods of bacterial detection – hanging drop, Gram stain (DOAP)
+1112 ZN stain (DOAP)
+1113 Bacterial culture, media and identification (SGT)
+1117 Antibiotic sensitivity test; fungal slide culture
+1119 Indirect methods of diagnosis – immunological tests (SGT)
+1120 Antigen–antibody reaction (clinical case scenario)
+1124 Lab diagnosis of enteric fever
+1126 Seminar: hand hygiene, PPE, gloves (DOAP, SDL)
+1127 Lab principles – viral disease
+1201 Lab principles – parasitic disease; stool examination
+1203 Seminar: sterilization
+1204 Seminar: disinfection
+1208 Lab diagnosis of HIV; patient confidentiality (AETCOM)
+1210 Lab diagnosis of malaria
+1211 Transplant and tumour immunology (tutorial)
+1215 Lab diagnosis of filariasis and leishmaniasis
+1217 Revision – Gram stain, ZN stain
+1218 Lab diagnosis of RHD, infective endocarditis, sepsis
+1222 Seminar: cestodes
+1224 Bacterial genetics (tutorial)
+1229 Lab principles – fungal disease (SGT)
+1231 Seminar: antigen–antibody reaction`);
+{const e=Object.entries(Pr.Mi);Pr.Mi=Object.fromEntries(e.slice(0,6));let d=new Date(2026,10,17);
+ for(const[,v] of e.slice(6)){let k;for(;;){k=pad(d.getMonth()+1)+pad(d.getDate());if([2,4,5].includes(d.getDay())&&k!="1124"&&k!="1225")break;d.setDate(d.getDate()+1)}Pr.Mi[k]=v;d.setDate(d.getDate()+1)}}
+L.ME=P(`1114 Introduction to Medicine
+1121 Fever and febrile syndromes – introduction, pathophysiology, causes
+1205 Fever and febrile syndromes – zoonotic diseases: leptospirosis and dengue
+1212 Fever and febrile syndromes – malaria, malarial smear, antimalarial drugs, prevention
+1219 Fever and febrile syndromes – sepsis syndrome
+0102 Infections – acute encephalitis syndromes including JE
+0109 Infections – rabies and tetanus
+0116 Infections – scrub typhus, typhoid
+0206 Infections – FUO (fever of unknown origin)`);
+L.SU=P(`1031 Introductory lecture – history of surgery, CBME
+1104 Metabolic response to injury I (SU 1.1)
+1118 Metabolic response to injury II (SU 1.2)
+1128 Shock I – pathophysiology (SU 2.1)
+1202 Shock II – clinical features, treatment (SU 2.2)
+1216 Blood and blood components (SU 3.1)
+1226 Burns I (SU 4.1)
+1230 Burns II – treatment, medico-legal (SU 4.2, 4.3)
+0106 Wound healing and wound care I (SU 5.1)
+0120 Wound healing and wound care II (SU 5.3)
+0130 Surgical infections I (SU 6.1)
+0203 Surgical infections II (SU 6.1)`);
+L.OG=P(`1114 Anatomy of the female reproductive tract
+1121 Physiology of menstruation
+1128 Gametogenesis, ovulation, implantation, reproductive endocrinology
+1205 Early embryo and fetus, placenta, amniotic fluid, cord
+1212 Embryology and developmental defects of genital tract
+1219 Maternal and perinatal mortality
+1226 Preconceptional counselling
+0102 Diagnosis of pregnancy
+0109 Physiological changes in pregnancy
+0116 Antenatal care, birth planning, obstetric examination
+0123 Antenatal screening, genetic counselling, fetal monitoring
+0130 Vaccines and medications in pregnancy; teratology
+0206 Fetal skull and pelvis
+0213 Puerperium – physiology and management`);
+L.CM=P(`1030 Introduction to Community Medicine, Family Adoption Programme, internal assessment
+1031 Environmental health, urbanization, housing (CM 3.1, 3.4, 3.5) ¦ Water, sanitation, solid waste, sewage (CM 3.2, 3.4)
+1106 Air pollution – indicators, hazards, control; meteorology (CM 3.1)
+1114 Medical entomology (CM 3.6, 3.7) ¦ Epidemic investigation and control; modes of transmission (CM 8.4, 7.7, 7.2)
+1120 Smallpox and chickenpox (CM 8.1)
+1121 Measles, mumps, rubella ¦ Diphtheria and whooping cough
+1127 Tuberculosis (airborne infections)
+1128 Library assignment (SDL) – meningococcal meningitis notes, 5 marks
+1204 Poliomyelitis (CM 3.3, 8.1)
+1205 Museum assignment (SDL) – trachoma and blindness posters, 10 marks
+1211 Acute diarrhoeal diseases, cholera, food poisoning
+1212 Library assignment (SDL) – soil-transmitted helminths, dracunculiasis, 5 marks
+1218 Surface infections and STDs – sexually transmitted diseases (museum study report)
+1219 Seminar (AIT with MI 8.5) – healthcare associated infections; presenters roll 21, 38, 99, 103, 156, 188 (5 marks)
+1226 SDL – poster presentation on needle-stick injury and PEP, 5 marks
+0101 Tetanus
+0102 Leprosy with case discussion (AIT with Dermatology)
+0108 HIV and AIDS
+0109 Dengue and Zika ¦ Yellow fever, JE, chikungunya, KFD
+0115 Zoonotic diseases – bacterial, rickettsial, parasitic
+0116 Rabies ¦ Infective hepatitis
+0122 Malaria
+0123 Filariasis ¦ Emerging and re-emerging diseases (Ebola, Nipah)
+0129 Pandemic module 2.2 – interactive theory (1 h)
+0130 Pandemic module 2.2 – self-study on an emerging infection (2 h) · Small groups – A: Dr. Sagar, B: Dr. Pratik, C: Dr. Amit, D: Dr. Shraddha
+0205 Pandemic module 2.2 – case-study group discussion (1 h) · Small groups – A: Dr. Sagar, B: Dr. Pratik, C: Dr. Amit, D: Dr. Shraddha
+0206 Pandemic module 2.2 – plenary and closure (2 h) · Small groups – A: Dr. Sagar, B: Dr. Pratik, C: Dr. Amit, D: Dr. Shraddha
+0212 Pandemic module 2.4 – vaccination strategies (interactive theory)
+0213 Pandemic module 2.4 – small-group discussion on vaccines · Small groups – A: Dr. Shyamal, B: Dr. Devika, C: Dr. Amit, D: Dr. Pratik`);
+const E=new Date(2027,1,13),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const F={Ph:P(`1026 Dr. Prasad Pandit
+1027 Dr. Rhea Monteiro
+1028 Dr. Rhea Monteiro
+1102 Dr. Radhika Mittal
+1103 Dr. Radhika Mittal
+1104 Dr. Jay Maradia
+1116 Dr. Jay Maradia
+1117 Dr. Neel Pandit
+1118 Dr. Krushal Pabari
+1123 Dr. Krushal Pabari
+1125 Dr. Krushal Pabari
+1130 Dr. Tejal Patel
+1201 Dr. Tejal Patel
+1202 Dr. Tejal Patel
+1207 Dr. Abhilash S
+1208 Dr. Prasad Pandit
+1209 Dr. Prasad Pandit
+1214 Dr. Radhika Mittal
+1215 Dr. Kiran Bhave
+1216 Dr. Kiran Bhave
+1221 Dr. Shruti Jha
+1222 Dr. Shruti Jha
+1223 Dr. Rhea Monteiro
+1228 Dr. Neel Pandit
+1229 Dr. Kiran Bhave
+1230 Dr. Jay Maradia
+0104 Dr. Shruti Jha
+0105 Dr. Shruti Jha
+0106 Dr. Neel Pandit
+0111 Dr. Neel Pandit
+0112 Dr. Tejal Patel
+0113 Dr. Krushal Pabari
+0118 Dr. Krushal Pabari`),
+Pa:P(`1027 Dr. Vinaya Shah
+1029 Dr. Sneha Janjal
+1030 Dr. Sneha Janjal
+1103 Dr. Sneha Janjal
+1105 Dr. Sneha Janjal
+1106 Dr. Sneha Janjal
+1117 Dr. Manisha Khare
+1119 Dr. Manisha Khare
+1120 Dr. Manisha Khare
+1126 Dr. Manisha Khare
+1127 Dr. Jayashri Chaudhari
+1201 Dr. Yogita Sable
+1203 Dr. Yogita Sable
+1204 Dr. Prashant Kumavat
+1208 Dr. Prashant Kumavat
+1210 Dr. Vinaya Shah
+1211 Dr. Vinaya Shah
+1215 Dr. Vinaya Shah
+1217 Dr. Yasmeen K
+1218 Dr. Vinaya Shah`),
+Mi:P(`1026 Dr. Kalpana Suryavanshi
+1029 Dr. Rupali
+1031 Dr. Pravin
+1102 Dr. Prashu
+1105 Dr. Anuja
+1116 Dr. Renuka
+1119 Dr. Nupur
+1121 Dr. Kirti Malpekar
+1123 Dr. Rupali
+1126 Dr. Pravin
+1128 Dr. Kalpana Suryavanshi
+1130 Dr. Renuka
+1203 Dr. Anuja
+1205 Dr. Kirti Malpekar
+1207 Dr. Kalpana Suryavanshi
+1210 Dr. Prashu
+1212 Dr. Rupali
+1214 Dr. Kalpana Suryavanshi
+1217 Dr. Anuja
+1219 Dr. Prashu
+1221 Dr. Rupali
+1224 Dr. Nupur
+1226 Dr. Rupali
+1228 Dr. Pravin
+1231 Dr. Renuka`),
+CM:P(`1030 Dr. Smita C, Dr. Roshni M
+1031 Dr. Prasad Dhikale ¦ Dr. Kirti S
+1106 Dr. Devika
+1114 Dr. Shyamal Kamble ¦ Dr. Sanju Gaikwad
+1120 Dr. Shraddha Vartak
+1121 Dr. Amit Yadav ¦ Dr. Sagar Padhye
+1127 Dr. Roshni M
+1128 Dr. Pratik Padyal
+1204 Dr. Sagar P
+1205 Dr. Amit Yadav
+1211 Dr. Sanju G
+1212 Dr. Devika
+1218 Dr. Pratik P
+1219 Dr. Shyamal K
+1226 Dr. Shraddha Vartak
+0101 Dr. Prasad D
+0102 Dr. Smita Chavhan, Dr. Sanju
+0108 Dr. Roshni M
+0109 Dr. Kirti Supe ¦ Dr. Sagar P
+0115 Dr. Smita Chavhan
+0116 Dr. Sanju G ¦ Dr. Shyamal K
+0122 Dr. Roshni M
+0123 Dr. Kirti S ¦ Dr. Prasad D
+0129 Dr. Shyamal K
+0212 Dr. Sanju`),
+OG:P(`1114 Dr. Sana Shaikh
+1121 Dr. Aparna Rangnekar
+1128 Dr. Arghadeep Sen
+1205 Dr. Candida D’Souza
+1212 Dr. Shivani Prabhudesai
+1219 Dr. Heena Vaswani
+1226 Dr. Sana Rajkotwala
+0102 Dr. Divya Jain
+0109 Dr. Sadaf Nausheen
+0116 Dr. Anjali Gitte
+0123 Dr. Balaji Jadhav
+0130 Dr. Aishwarya Nichani
+0206 Dr. Bhavna Trivedi
+0213 Dr. Hema Relwani`),
+SU:P(`1031 Dr. Smruti Ghetla
+1104 Dr. Vipul Nandu
+1118 Dr. Vipul Nandu
+1128 Dr. Erbaz Momin
+1202 Dr. Erbaz Momin
+1216 Dr. Pratik Thakur
+1226 Dr. Sohank Mewada
+1230 Dr. Akshata Shetty
+0106 Dr. Smruti Ghetla
+0120 Dr. Akshata Shetty
+0130 Dr. Sandeep Bamnote
+0203 Dr. Rajinder Singh`),
+ME:P(`1114 Dr. Neelam Redkar
+1121 Dr. Anuja Narawade
+1205 Dr. Viraj Mohite
+1212 Dr. Sheela Pandey
+1219 Dr. Kushal Mehta
+0102 Dr. Gaurav Choudhri
+0109 Dr. Sonali Bhat
+0116 Dr. Bhushan Laddha`)};
+const fc=(f,j)=>f?`<em>${f.split(" ¦ ")[j]||""}</em>`:"";
+F.PP=P(`1123 Dr. Kiran Bhave / Dr. Tejal Patel
+1130 Dr. Radhika Mittal
+1207 Dr. Rhea Monteiro
+1214 Dr. Abhilash S
+1221 Dr. Abhilash S
+1228 Dr. Neel Pandit
+0104 Dr. Shruti Jha & Dr. Jay Maradia
+0106 Dr. Neel Pandit / Dr. Radhika Mittal
+0111 Dr. Krushal Pabari
+0118 Dr. Tejal Patel
+0120 Dr. Tejal Patel`);
+const nm={Ph:"Pharmacology",Pa:"Pathology",Mi:"Microbiology",CM:"CM",FM:"FMT"};
+const info=d=>{const k=pad(d.getMonth()+1)+pad(d.getDate()),vac=d>=new Date(2026,10,7)&&d<=new Date(2026,10,13);return{d,k,w:d.getDay(),n:Math.ceil(d.getDate()/7),vac,off:vac||k=="1124"}};
+const A={1:["Ph L","Mi L","Ph P",""],2:["Pa L","Ph L","B Pa Mi","B Mi Pa"],3:["Ph L","W L","H P",""],4:["Mi L","Pa L","B Mi Pa","B Pa Mi"],5:["Pa L","CM L","B Pa Mi","B Mi Pa"],6:["Mi L","C L","S","E"]};
+function get(code,i){
+ let [s,y,z]=code.split(" "),sub="";const{k,n}=i;
+ if(s=="S")return{cls:"o",name:"Sports"};
+ if(s=="E")return{cls:"o",name:"Extra Curricular Activities"};
+ if(s=="B"){const ls=[["A",y],["B",z]].map(([b,u])=>({b,u,x:Pr[u]?.[k]})).filter(l=>!i.off||l.x);return{cls:"p2",has:ls.some(l=>l.x),html:ls.map(l=>`<b data-s="${l.u}" data-t="Practical" title="View subject list">Batch ${l.b} – ${nm[l.u]} Practical${l.u=="Pa"&&PT[k]?" · "+PT[k][l.b]+" PM":""}</b>${l.x?`<small>${l.x}${i.off?" ⚠":""}</small>`:""}${l.u=="Pa"&&PT[k]?`<small>${xs(l.b,PT[k].e)}</small>`:""}`).join("")}}
+ if(s=="W")s=n%2?"SU":"FM";
+ else if(s=="H")s=n%2?"Ph":"FM";
+ 
+ else if(s=="C"){const su=L.SU[k];if(!su&&!L.ME[k])return{cls:"l",name:"Clinical",sub:"Medicine / Surgery"};s=su?"SU":"ME"}
+ const x=(y=="L"?L:Pr)[s]?.[k],p=y=="P",fac=y=="L"?F[s]?.[k]:s=="Ph"?F.PP[k]:"";
+ if(s=="SU"||s=="ME")return{cls:"l",name:"Clinical",s,p:false,sub:s=="SU"?"Surgery":"Medicine",top:x,fac,has:!!x};
+ if(s=="Ph"&&p&&i.w==1)sub="Batch A 1:30–3 · Batch B 3–4:30";
+ return{cls:p?(s=="Ph"?"p1":s=="FM"?"p3":"p2"):"l",name:nm[s]+(p?" Practical":""),s,p,sub,top:x,fac,has:!!x}}
+const td=(c,i,x="")=>{
+ if(!c)return `<td class="o off" data-k="${i.k}"${x}>${i.off?"–":"Free"}</td>`;
+ if(i.off&&!c.has)return `<td class="o off" data-k="${i.k}"${x}>–</td>`;
+ if(c.html)return `<td class="${c.cls}${i.off?" w":""}" data-k="${i.k}"${x}>${c.html}</td>`;
+ return `<td class="${c.cls}${i.off?" w":""}" data-k="${i.k}"${x}><b${c.s?` data-s="${c.s}" data-t="${c.p?"Practical":"Lecture"}" title="View subject list"`:""}>${c.name}</b>${c.sub?`<small>${c.sub}</small>`:""}${c.top?`<small>${c.top.split(" ¦ ").map((t,j)=>t+fc(c.fac,j)).join("<br>")}${i.off?" ⚠":""}</small>`:""}</td>`};
+const run=(ds,fn)=>{let o="",c=0,f=null;const fl=()=>{if(c)o+=`<td class="o" colspan="${c}">${fn(f)}</td>`;c=0};
+ for(const i of ds.slice(0,5)){if(i.off){fl();o+=`<td class="o off">–</td>`}else{if(!c)f=i;c++}}fl();return o};
+const cp=()=>"<b>Clinical Postings</b>";
+const satc=i=>{if(i.off)return `<td class="o off">–</td>`;const o=L.OG[i.k],m=L.CM[i.k];return `<td class="o" data-k="${i.k}"><b data-s="OG" data-t="Lecture" title="View subject list">OBG</b><small>10–11${o?" · "+o+fc(F.OG[i.k],0):""}</small><b data-s="CM" data-t="Lecture" title="View subject list">CM</b><small>11–1${m?" · "+m.split(" ¦ ").map((t,j)=>t+fc(F.CM[i.k],j)).join("<br>"):""}</small></td>`};
+let h="";
+const S=new Date(2026,9,26);
+for(let m=new Date(S);m<=E;m.setDate(m.getDate()+7)){
+ const ds=[0,1,2,3,4,5].map(j=>info(new Date(m.getFullYear(),m.getMonth(),m.getDate()+j)));
+ const sp=i=>i.w==1||i.w==3;const cells=j=>ds.map(i=>sp(i)&&j==3?"":td(get(A[i.w][j],i),i,sp(i)&&j==2?' rowspan="2"':"")).join("");
+ const th=`<tr><th class="tm">Time</th>`+ds.map(i=>`<th${+i.d==+t0?' class="today"':""}>${D[i.w]}<small>${i.d.getDate()} ${M[i.d.getMonth()]}${i.off?(i.vac?" · vacation":" · holiday"):""}</small></th>`).join("")+`</tr>`;
+ const t=th+`<tr><th class="tm">8–9 am</th>${cells(0)}</tr><tr><th class="tm">9–10 am</th>${cells(1)}</tr>`
+  +`<tr><th class="tm">10 am–1 pm</th>${run(ds,cp)}${satc(ds[5])}</tr>`
+  +`<tr><th class="tm">1–1:30 pm</th>${run(ds,()=>"<b>Lunch Break</b>")}<td></td></tr>`
+  +`<tr><th class="tm">1:30–3 pm</th>${cells(2)}</tr><tr><th class="tm">3–4:30 pm</th>${cells(3)}</tr>`;
+ const end=ds[5].d,past=end<t0,cur=ds.some(i=>+i.d==+t0);
+ h+=`<section class="wk${past?" ps":""}${cur?" cur":""}"><h2>${ds[0].d.getDate()} ${M[ds[0].d.getMonth()]} – ${end.getDate()} ${M[end.getMonth()]}</h2><div class="sc"><table class="g">${t}</table></div>${+m==+S?'<p class="n" style="font-size:12px;margin:6px 2px 0">Mon 26 Oct: Pathology orientation (Dr. Manisha Khare) had no time on the sheet.</p>':""}</section>`;
+}
+const go=b=>{const e=$(".cur")||document.querySelector(".wk:not(.ps)")||$(".wk:last-of-type");e&&e.scrollIntoView({behavior:b?"smooth":"auto"})};
+const Y=k=>{const m=+k.slice(0,2);return new Date(m>=10?2026:2027,m-1,+k.slice(2))};
+const day=d=>`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`;
+const DSP={Ph:"Pharmacology",Pa:"Pathology",Mi:"Microbiology",CM:"Community Medicine",SU:"Surgery",ME:"Medicine",OG:"OBG",FM:"FMT"};
+const lh=(()=>{
+ let o=`<div class="lv"><div class="lvh"><button class="bk">← Timetable</button><input id="q" type="search" placeholder="Search topic, faculty or date" autocomplete="off"></div><div class="filters"><button data-s="all" class="on">All</button>`+Object.entries(DSP).map(([s,n])=>`<button data-s="${s}">${n}</button>`).join("")+`</div><p class="none" hidden>No matches found</p>`;
+ for(const[s,n] of Object.entries(DSP)){
+  const rows=[];
+  for(const[k,v] of Object.entries(L[s]||{})){const d=Y(k);if(d>=S&&d<=E)rows.push({d,k,t:"Lecture",v,f:F[s]?.[k]||""})}
+  for(const[k,v] of Object.entries(Pr[s]||{})){
+   const d=Y(k);if(d<S||d>E)continue;
+   let note="";
+   if(s==="Ph")note=d.getDay()==1?"Batch A 1:30–3 · Batch B 3–4:30":d.getDay()==3?"1:30–4:30":"";
+   if(s==="Pa"&&PT[k])note=`A ${PT[k].A} · B ${PT[k].B}`;
+   rows.push({d,k,t:"Practical",v:v+(note?` <span class="nt">(${note})</span>`:""),f:s==="Ph"?(F.PP[k]||""):""})
+  }
+  rows.sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t));
+  const lc=rows.filter(r=>r.t==="Lecture").length,pc=rows.length-lc;
+  o+=`<section class="ls" data-s="${s}"><h2>${n}<small>${lc} lectures · ${pc} practicals</small></h2>${rows.length?"":'<p class="n">Topics not available</p>'}<ul>${rows.map(r=>`<li data-k="${r.k}" data-t="${r.t}"><b>${day(r.d)}</b><em${r.t==="Practical"?' class="p"':""}>${r.t}</em><span>${r.v.split(" ¦ ").join("<br>")}${r.f?`<small>${r.f.split(" ¦ ").map(f=>`<button class="fac" data-f="${f.replace(/"/g,'&quot;')}">${f}</button>`).join(", ")}</small>`:""}</span></li>`).join("")}</ul></section>`;
+ }
+ return o+`</div>`;
+})();
+let listView=false,actS="all",actF="";
+const rawHTML=new WeakMap(),marked=new WeakSet();
+const mark=(li,q)=>{
+ if(!rawHTML.has(li))rawHTML.set(li,li.innerHTML);
+ if(marked.has(li)){li.innerHTML=rawHTML.get(li);marked.delete(li)}
+ if(!q)return;
+ const nodes=[],w=document.createTreeWalker(li,NodeFilter.SHOW_TEXT);
+ while(w.nextNode())nodes.push(w.currentNode);
+ let any=false;
+ for(const n of nodes){
+  const s=n.nodeValue,low=s.toLowerCase();let i=0,pos,frag=null;
+  while((pos=low.indexOf(q,i))>=0){
+   if(!frag)frag=document.createDocumentFragment();
+   frag.append(s.slice(i,pos));
+   const m=document.createElement("mark");m.textContent=s.slice(pos,pos+q.length);frag.append(m);
+   i=pos+q.length;any=true;
+  }
+  if(frag){frag.append(s.slice(i));n.parentNode.replaceChild(frag,n)}
+ }
+ if(any)marked.add(li);
+};
+const applyFilters=()=>{
+ const query=($("#q")?.value||"").trim().toLowerCase();
+ document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("on",x.dataset.s===actS));
+ let total=0;
+ document.querySelectorAll(".ls").forEach(sec=>{
+  sec.hidden=actS!=="all"&&sec.dataset.s!==actS;
+  let shown=0;
+  sec.querySelectorAll("li").forEach(li=>{
+   mark(li,"");
+   const matchF=!actF||[...li.querySelectorAll(".fac")].some(b=>b.dataset.f===actF);
+   const ok=matchF&&(!query||li.textContent.toLowerCase().includes(query));
+   li.hidden=!ok;if(ok){shown++;mark(li,query)}
+  });
+  if((query||actF)&&!shown)sec.hidden=true;
+  total+=shown;
+ });
+ document.querySelectorAll(".fac").forEach(x=>x.classList.toggle("on",x.dataset.f===actF));
+ const none=document.querySelector(".none");if(none)none.hidden=total>0;
+};
+const setHash=(s,k,t)=>{const v="#"+(s||"")+(k?"/"+k:"")+(t?"/"+t:"");try{history.replaceState(null,"",v)}catch(e){location.hash=v}};
+const clearHash=()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}};
+const setView=(v,s="all",k,t)=>{
+ listView=v;
+ actS=s;actF="";
+ if($("#q"))$("#q").value="";
+ $("#app").innerHTML=v?lh:h;
+ if(v){
+  applyFilters();
+  const rows=k&&[...document.querySelectorAll(`.ls:not([hidden]) li[data-k="${k}"]${t?`[data-t="${t}"]`:""}`)];
+  if(rows?.length){rows.forEach(x=>x.classList.add("hit"));rows[0].scrollIntoView({block:"center",behavior:"auto"})}
+  else window.scrollTo({top:0,behavior:"auto"});
+ }else go(0);
+};
+$("#app").onclick=e=>{
+ if(e.target.closest(".bk")){clearHash();return setView(false)}
+ const fac=e.target.closest(".fac");
+ if(fac){actF=actF===fac.dataset.f?"":fac.dataset.f;actS="all";applyFilters();return}
+ const b=e.target.closest(listView?".filters button[data-s]":"td b[data-s]");
+ if(b){
+  const s=b.dataset.s,k2=b.closest("td")?.dataset.k,t2=b.dataset.t;
+  s==="all"?clearHash():setHash(s,k2,t2);
+  setView(true,s,k2,t2);
+ }
+};
+$("#app").oninput=e=>{if(e.target.id==="q"){if(e.target.value.trim())actS="all",actF="";applyFilters()}};
+$("#j").onclick=()=>{clearHash();if(listView)setView(false);go(1)};
+const fromHash=()=>{
+ const m=location.hash.match(/^#([A-Za-z]+)(?:\/(\d{4}))?(?:\/(Lecture|Practical))?$/);
+ if(m&&DSP[m[1]])setView(true,m[1],m[2],m[3]);
+};
+window.addEventListener("hashchange",fromHash);
+$("#app").innerHTML=h;
+if(location.hash)fromHash();else go(0);
+</script></body></html>
