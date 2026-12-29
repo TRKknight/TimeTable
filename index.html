@@ -46,7 +46,7 @@ li{margin:0 0 6px}
 .ls ul{list-style:none;margin:0;padding:0}
 .ls li{display:flex;gap:10px;align-items:baseline;margin:0;padding:5px 0;border-top:1px solid var(--b)}
 .ls li:first-child{border-top:0}
-.ls li>b{flex:0 0 86px;font-size:12px;color:var(--m)}
+.ls li>b{flex:0 0 112px;font-size:12px;color:var(--m)}
 .ls li>em{flex:0 0 60px;font-style:normal;font-size:11px;font-weight:700;color:#2563eb}
 .ls li>em.p{color:#d97706}
 .ls li>span{flex:1;min-width:0;font-size:13px}
@@ -163,7 +163,23 @@ L.Pa=P(`1027 Introduction to haematology – haematopoiesis, anticoagulants (PA 
 1211 Chronic inflammation (PA 4.2) · SDL
 1215 Inflammation III – chemical mediators (PA 4.3)
 1217 Healing and repair (PA 5.1) · AIT
-1218 Amyloidosis (PA 3.1)`);
+1222 Amyloidosis (PA 3.1)
+1224 Immunopathology I (PA 9.1, 9.2, hypersensitivity, HLA, transplant)
+1229 Immunopathology II (PA 9.4, 9.5, autoimmune disorder, SLE)
+1231 Immunopathology III (PA 9.6, pathology of AIDS and HIV)
+0101 Leucocytic disorders (PA 18.1)
+0105 Neoplasia I (PA 7.1)
+0107 Neoplasia II – molecular basis of cancer (PA 7.2)
+0108 Neoplasia III – carcinogenesis (PA 7.3) · Neoplasia IV – diagnosis, staging, grading (PA 7.3, 1:30–2:30 pm)
+0112 Neoplasia V (PA 7.3)
+0114 Haemodynamic I – oedema, congestion, hyperaemia (PA 6.2, 6.3)
+0115 Haemodynamic II – thrombosis, embolism (PA 6.4–6.6)
+0119 Haemodynamic III – infection, shock (PA 6.6–6.8)
+0121 Leukaemia I – acute (PA 18.2)
+0122 Leukaemia II – chronic (PA 18.2)
+0128 Haemolymphatic system I (PA 19.1–19.4)
+0129 Haemolymphatic system II (PA 19.5–19.7)
+0202 Multiple myeloma (PA 20.1)`);
 L.Mi=P(`1026 Introduction and microscopy (MI 1.1)
 1029 Morphology and physiology (MI 1.2)
 1031 Epidemiology and types of infectious diseases
@@ -188,7 +204,20 @@ L.Mi=P(`1026 Introduction and microscopy (MI 1.1)
 1224 Cestodes (MI 3.1, 3.2)
 1226 Staphylococcus and streptococcus infections (MI 4.2, 4.3)
 1228 AETCOM 2.1, 2.8 conclusion · MCQ test
-1231 Hypersensitivity (MI 2.7)`);
+1231 Hypersensitivity (MI 2.7)
+0102 Gastrointestinal infections due to Enterobacteriaceae – Shigella, E. coli, Salmonella (MI 3.1, 3.2)
+0104 Cholera, viral gastroenteritis – rotavirus & others (MI 3.1, 3.2)
+0107 Food poisoning due to S. aureus, Bacillus cereus, C. botulinum (MI 3.5)
+0109 Viral hepatitis, yellow fever & others (MI 3.7, 3.8)
+0111 Trypanosomiasis, babesiosis (MI 3.11, 3.12)
+0114 Amoebiasis / giardiasis / coccidian parasitic infections (MI 3.1, 3.2)
+0116 Herpes simplex, varicella zoster, HHV 6, 7 (MI 4.3, 8.15)
+0118 Intestinal nematode (MI 3.1, 3.2, 1.2, 8.15)
+0121 Brucellosis / leptospirosis / borreliosis (MI 1.1, 8.1, 8.15)
+0123 Anaerobic Clostridium infections part I & gas gangrene (MI 4.1, 1.2)
+0125 1st continuous class test: MCQ (25 marks, syllabus till 21.1.2027) · Candidiasis (MI 1.1, 4.2, 4.3)
+0128 Trematode infections – Fasciolopsis buski, Schistosoma mansoni, S. japonicum & others (MI 3.1, 3.2, 1.2, 8.15)
+0130 Antibiotic stewardship (MI 1.3)`);
 Pr.Mi=P(`1027 Introduction to microbiology lab, microscopy
 1029 Microscopy; introduction to Gram and ZN stains
 1030 Morphology and staining methods; Gram/ZN demo (SGT)
@@ -218,7 +247,7 @@ Pr.Mi=P(`1027 Introduction to microbiology lab, microscopy
 1229 Lab principles – fungal disease (SGT)
 1231 Seminar: antigen–antibody reaction`);
 {const e=Object.entries(Pr.Mi);Pr.Mi=Object.fromEntries(e.slice(0,6));let d=new Date(2026,10,17);
- for(const[,v] of e.slice(6)){let k;for(;;){k=pad(d.getMonth()+1)+pad(d.getDate());if([2,4,5].includes(d.getDay())&&k!="1124"&&k!="1225")break;d.setDate(d.getDate()+1)}Pr.Mi[k]=v;d.setDate(d.getDate()+1)}}
+ for(const[,v] of e.slice(6)){let k;for(;;){k=pad(d.getMonth()+1)+pad(d.getDate());if([2,4,5].includes(d.getDay())&&!["1124","1225","0126"].includes(k))break;d.setDate(d.getDate()+1)}Pr.Mi[k]=v;d.setDate(d.getDate()+1)}}
 L.ME=P(`1114 Introduction to Medicine
 1121 Fever and febrile syndromes – introduction, pathophysiology, causes
 1205 Fever and febrile syndromes – zoonotic diseases: leptospirosis and dengue
@@ -336,7 +365,23 @@ Pa:P(`1027 Dr. Vinaya Shah
 1211 Dr. Vinaya Shah
 1215 Dr. Vinaya Shah
 1217 Dr. Yasmeen K
-1218 Dr. Vinaya Shah`),
+1222 Dr. Vinaya Shah
+1224 Dr. Jayashri Chaudhari
+1229 Dr. Jayashri Chaudhari
+1231 Dr. Jayashri Chaudhari
+0101 Dr. Prashant Kumavat
+0105 Dr. Vinaya Shah
+0107 Dr. Vinaya Shah
+0108 Dr. Vinaya Shah
+0112 Dr. Vinaya Shah
+0114 Dr. Manisha Khare
+0115 Dr. Manisha Khare
+0119 Dr. Manisha Khare
+0121 Dr. Richa P
+0122 Dr. Richa P
+0128 Dr. Yogita Sable
+0129 Dr. Yogita Sable
+0202 Dr. Jayashri Chaudhari`),
 Mi:P(`1026 Dr. Kalpana Suryavanshi
 1029 Dr. Rupali
 1031 Dr. Pravin
@@ -361,7 +406,20 @@ Mi:P(`1026 Dr. Kalpana Suryavanshi
 1224 Dr. Nupur
 1226 Dr. Rupali
 1228 Dr. Pravin
-1231 Dr. Renuka`),
+1231 Dr. Renuka
+0102 Dr. Prashu
+0104 Dr. Rupali
+0107 Dr. Pravin
+0109 Dr. Kirti Malpekar
+0111 Dr. Kalpana Suryavanshi
+0114 Dr. Renuka
+0116 Dr. Pravin
+0118 Dr. Nupur
+0121 Dr. Rupali
+0123 Dr. Renuka
+0125 Dr. Kalpana Suryavanshi
+0128 Dr. Anuja
+0130 Dr. Kirti Malpekar`),
 CM:P(`1030 Dr. Smita C, Dr. Roshni M
 1031 Dr. Prasad Dhikale ¦ Dr. Kirti S
 1106 Dr. Devika
@@ -421,7 +479,7 @@ ME:P(`1114 Dr. Neelam Redkar
 0102 Dr. Gaurav Choudhri
 0109 Dr. Sonali Bhat
 0116 Dr. Bhushan Laddha`)};
-const fc=(f,j)=>f?`<em>${f.split(" ¦ ")[j]||""}</em>`:"";
+const fc=(f,j,n=1)=>{if(!f)return"";const a=f.split(" ¦ ").filter(Boolean);return `<em>${(a[j]||"")+(j===n-1&&a.length>n?", "+a.slice(n).join(", "):"")}</em>`};
 F.PP=P(`1123 Dr. Kiran Bhave / Dr. Tejal Patel
 1130 Dr. Radhika Mittal
 1207 Dr. Rhea Monteiro
@@ -434,7 +492,7 @@ F.PP=P(`1123 Dr. Kiran Bhave / Dr. Tejal Patel
 0118 Dr. Tejal Patel
 0120 Dr. Tejal Patel`);
 const nm={Ph:"Pharmacology",Pa:"Pathology",Mi:"Microbiology",CM:"CM",FM:"FMT"};
-const info=d=>{const k=pad(d.getMonth()+1)+pad(d.getDate()),vac=d>=new Date(2026,10,7)&&d<=new Date(2026,10,13);return{d,k,w:d.getDay(),n:Math.ceil(d.getDate()/7),vac,off:vac||k=="1124"}};
+const info=d=>{const k=pad(d.getMonth()+1)+pad(d.getDate()),vac=d>=new Date(2026,10,7)&&d<=new Date(2026,10,13);return{d,k,w:d.getDay(),n:Math.ceil(d.getDate()/7),vac,off:vac||["1124","1225","0126"].includes(k)}};
 const A={1:["Ph L","Mi L","Ph P",""],2:["Pa L","Ph L","B Pa Mi","B Mi Pa"],3:["Ph L","W L","H P",""],4:["Mi L","Pa L","B Mi Pa","B Pa Mi"],5:["Pa L","CM L","B Pa Mi","B Mi Pa"],6:["Mi L","C L","S","E"]};
 function get(code,i){
  let [s,y,z]=code.split(" "),sub="";const{k,n}=i;
@@ -453,7 +511,7 @@ const td=(c,i,x="")=>{
  if(!c)return `<td class="o off" data-k="${i.k}"${x}>${i.off?"–":"Free"}</td>`;
  if(i.off&&!c.has)return `<td class="o off" data-k="${i.k}"${x}>–</td>`;
  if(c.html)return `<td class="${c.cls}${i.off?" w":""}" data-k="${i.k}"${x}>${c.html}</td>`;
- return `<td class="${c.cls}${i.off?" w":""}" data-k="${i.k}"${x}><b${c.s?` data-s="${c.s}" data-t="${c.p?"Practical":"Lecture"}" title="View subject list"`:""}>${c.name}</b>${c.sub?`<small>${c.sub}</small>`:""}${c.top?`<small>${c.top.split(" ¦ ").map((t,j)=>t+fc(c.fac,j)).join("<br>")}${i.off?" ⚠":""}</small>`:""}</td>`};
+ return `<td class="${c.cls}${i.off?" w":""}" data-k="${i.k}"${x}><b${c.s?` data-s="${c.s}" data-t="${c.p?"Practical":"Lecture"}" title="View subject list"`:""}>${c.name}</b>${c.sub?`<small>${c.sub}</small>`:""}${c.top?`<small>${(()=>{const ts=c.top.split(" ¦ ");return ts.map((t,j)=>t+fc(c.fac,j,ts.length)).join("<br>")})()}${i.off?" ⚠":""}</small>`:""}</td>`};
 const run=(ds,fn)=>{let o="",c=0,f=null;const fl=()=>{if(c)o+=`<td class="o" colspan="${c}">${fn(f)}</td>`;c=0};
  for(const i of ds.slice(0,5)){if(i.off){fl();o+=`<td class="o off">–</td>`}else{if(!c)f=i;c++}}fl();return o};
 const cp=()=>"<b>Clinical Postings</b>";
@@ -477,6 +535,8 @@ const day=d=>`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`;
 const DSP={Ph:"Pharmacology",Pa:"Pathology",Mi:"Microbiology",CM:"Community Medicine",SU:"Surgery",ME:"Medicine",OG:"OBG",FM:"FMT"};
 const lh=(()=>{
  let o=`<div class="lv"><div class="lvh"><button class="bk">← Timetable</button><input id="q" type="search" placeholder="Search topic, faculty or date" autocomplete="off"></div><div class="filters"><button data-s="all" class="on">All</button>`+Object.entries(DSP).map(([s,n])=>`<button data-s="${s}">${n}</button>`).join("")+`</div><p class="none" hidden>No matches found</p>`;
+ const all=[],sub=[];
+ const facHTML=f=>f?`<small>${f.split(" ¦ ").map(x=>`<button class="fac" data-f="${x.replace(/"/g,'&quot;')}">${x}</button>`).join(", ")}</small>`:"";
  for(const[s,n] of Object.entries(DSP)){
   const rows=[];
   for(const[k,v] of Object.entries(L[s]||{})){const d=Y(k);if(d>=S&&d<=E)rows.push({d,k,t:"Lecture",v,f:F[s]?.[k]||""})}
@@ -488,10 +548,18 @@ const lh=(()=>{
    rows.push({d,k,t:"Practical",v:v+(note?` <span class="nt">(${note})</span>`:""),f:s==="Ph"?(F.PP[k]||""):""})
   }
   rows.sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t));
+  rows.forEach(r=>all.push({...r,s,n}));
   const lc=rows.filter(r=>r.t==="Lecture").length,pc=rows.length-lc;
-  o+=`<section class="ls" data-s="${s}"><h2>${n}<small>${lc} lectures · ${pc} practicals</small></h2>${rows.length?"":'<p class="n">Topics not available</p>'}<ul>${rows.map(r=>`<li data-k="${r.k}" data-t="${r.t}"><b>${day(r.d)}</b><em${r.t==="Practical"?' class="p"':""}>${r.t}</em><span>${r.v.split(" ¦ ").join("<br>")}${r.f?`<small>${r.f.split(" ¦ ").map(f=>`<button class="fac" data-f="${f.replace(/"/g,'&quot;')}">${f}</button>`).join(", ")}</small>`:""}</span></li>`).join("")}</ul></section>`;
+  sub.push(`<section class="ls" data-s="${s}"><h2>${n}<small>${lc} lectures · ${pc} practicals</small></h2>${rows.length?"":'<p class="n">Topics not available</p>'}<ul>${rows.map(r=>`<li data-k="${r.k}" data-t="${r.t}"><b>${day(r.d)} ${r.d.getFullYear()}</b><em${r.t==="Practical"?' class="p"':""}>${r.t}</em><span>${r.v.split(" ¦ ").join("<br>")}${facHTML(r.f)}</span></li>`).join("")}</ul></section>`);
  }
- return o+`</div>`;
+ const byK=new Map();
+ for(const r of all){if(!byK.has(r.k))byK.set(r.k,[]);byK.get(r.k).push(r)}
+ const date=[];
+ for(const[k,rs] of [...byK].sort((a,b)=>Y(a[0])-Y(b[0]))){
+  rs.sort((a,b)=>a.t.localeCompare(b.t)||a.n.localeCompare(b.n));
+  date.push(`<section class="ls" data-g="date" data-k="${k}"><h2>${day(Y(k))} ${Y(k).getFullYear()}<small>${rs.length} sessions</small></h2><ul>${rs.map(r=>`<li data-k="${r.k}" data-t="${r.t}" data-s="${r.s}"><b>${r.n}</b><em${r.t==="Practical"?' class="p"':""}>${r.t}</em><span>${r.v.split(" ¦ ").join("<br>")}${facHTML(r.f)}</span></li>`).join("")}</ul></section>`);
+ }
+ return o+`<div class="bydate">${date.join("")}</div><div class="bysub">${sub.join("")}</div></div>`;
 })();
 let listView=false,actS="all",actF="";
 const rawHTML=new WeakMap(),marked=new WeakSet();
@@ -515,11 +583,13 @@ const mark=(li,q)=>{
  if(any)marked.add(li);
 };
 const applyFilters=()=>{
- const query=($("#q")?.value||"").trim().toLowerCase();
+ const query=($("#q")?.value||"").trim().toLowerCase(),dateMode=actS==="all";
+ $(".bydate").hidden=!dateMode;
+ $(".bysub").hidden=dateMode;
  document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("on",x.dataset.s===actS));
  let total=0;
- document.querySelectorAll(".ls").forEach(sec=>{
-  sec.hidden=actS!=="all"&&sec.dataset.s!==actS;
+ document.querySelectorAll((dateMode?".bydate":".bysub")+" .ls").forEach(sec=>{
+  sec.hidden=dateMode?false:sec.dataset.s!==actS;
   let shown=0;
   sec.querySelectorAll("li").forEach(li=>{
    mark(li,"");
@@ -542,7 +612,7 @@ const setView=(v,s="all",k,t)=>{
  $("#app").innerHTML=v?lh:h;
  if(v){
   applyFilters();
-  const rows=k&&[...document.querySelectorAll(`.ls:not([hidden]) li[data-k="${k}"]${t?`[data-t="${t}"]`:""}`)];
+  const rows=k&&[...document.querySelectorAll(`${actS==="all"?".bydate":".bysub"} .ls:not([hidden]) li[data-k="${k}"]${t?`[data-t="${t}"]`:""}`)];
   if(rows?.length){rows.forEach(x=>x.classList.add("hit"));rows[0].scrollIntoView({block:"center",behavior:"auto"})}
   else window.scrollTo({top:0,behavior:"auto"});
  }else go(0);
